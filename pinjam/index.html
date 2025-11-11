@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alat Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pinjam.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>SMK AL-BASTHOMI</h1>
+            <p>Sistem Peminjaman Alat</p>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="dataAlat">
+                <i class="fas fa-tools"></i>
+                <span>Data Alat</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="dataAnggota">
+                <i class="fas fa-users"></i>
+                <span>Data Anggota</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="peminjaman">
+                <i class="fas fa-handshake"></i>
+                <span>Peminjaman</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="laporan">
+                <i class="fas fa-chart-bar"></i>
+                <span>Laporan</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-info">
+                    <h4>Admin</h4>
+                    <p>Administrator</p>
+                </div>
+                <button id="btnLogout" class="logout-btn" title="Keluar">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <div class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="user-menu">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <section id="dashboard" class="tab-content active">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(67, 97, 238, 0.1); color: var(--primary);">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalAlat">0</h3>
+                        <p>Total Alat</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(74, 222, 128, 0.1); color: var(--success);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="alatTersedia">0</h3>
+                        <p>Alat Tersedia</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="alatDipinjam">0</h3>
+                        <p>Alat Dipinjam</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="peminjamanAktif">0</h3>
+                        <p>Peminjaman Aktif</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Peminjaman Terbaru</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alat</th>
+                                <th>Peminjam</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peminjamanTerbaruTable">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Alat Content -->
+        <section id="dataAlat" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Data Alat</h2>
+                    <button class="btn btn-primary" id="tambahAlatBtn">
+                        <i class="fas fa-plus"></i>
+                        Tambah Alat
+                    </button>
+                </div>
+
+                <div class="alat-grid">
+                    <!-- Cards will be generated dynamically by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Anggota Content -->
+        <section id="dataAnggota" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Data Anggota</h2>
+                <div class="header-actions">
+                    <input type="text" id="searchAnggota" placeholder="Cari siswa..." style="flex: 1; margin-right: 1rem; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    <button class="btn btn-primary" id="tambahAnggotaBtn">
+                        <i class="fas fa-plus"></i>
+                        Tambah Anggota
+                    </button>
+                </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Kelas/Jabatan</th>
+                                <th>Kontak</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anggotaTable">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Peminjaman Content -->
+        <section id="peminjaman" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Peminjaman Alat</h2>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alat</th>
+                                <th>Peminjam</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peminjamanTable">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laporan Content -->
+        <section id="laporan" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Laporan Peminjaman</h2>
+                </div>
+                
+                <div class="filter-container">
+                    <div class="form-group">
+                        <label class="form-label">Periode</label>
+                        <select class="form-control" id="filterPeriode">
+                            <option value="minggu">Minggu Ini</option>
+                            <option value="bulan">Bulan Ini</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Bulan</label>
+                        <select class="form-control" id="filterBulan">
+                            <option value="1">Januari</option>
+                            <option value="2">Februari</option>
+                            <option value="3">Maret</option>
+                            <option value="4">April</option>
+                            <option value="5">Mei</option>
+                            <option value="6">Juni</option>
+                            <option value="7">Juli</option>
+                            <option value="8">Agustus</option>
+                            <option value="9">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tahun</label>
+                        <input type="number" class="form-control" id="filterTahun" value="2025">
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alat</th>
+                                <th>Peminjam</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="laporanTable">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Tambah Alat -->
+    <div class="modal" id="tambahAlatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Alat Baru</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="alatForm">
+                    <div class="form-group">
+                        <label class="form-label">Nama Alat</label>
+                        <input type="text" class="form-control" id="namaAlat" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea class="form-control" id="deskripsiAlat" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kategori</label>
+                        <select class="form-control" id="kategoriAlat" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Fotografi">Fotografi</option>
+                            <option value="Perkakas">Perkakas</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Stock</label>
+                        <input type="number" class="form-control" id="stockAlat" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Foto Alat</label>
+                        <input type="file" class="form-control" id="fotoAlat" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="batalAlatBtn" type="button">Batal</button>
+                <button class="btn btn-primary" id="simpanAlatBtn" type="button">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Anggota -->
+    <div class="modal" id="tambahAnggotaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Anggota Baru</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="anggotaForm">
+                    <div class="form-group">
+                        <label class="form-label">Nama Anggota</label>
+                        <input type="text" class="form-control" id="namaAnggota" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kelas/Jabatan</label>
+                        <input type="text" class="form-control" id="kelasAnggota" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kontak</label>
+                        <input type="text" class="form-control" id="kontakAnggota" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="batalAnggotaBtn" type="button">Batal</button>
+                <button class="btn btn-primary" id="simpanAnggotaBtn" type="button">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Peminjaman -->
+    <div class="modal" id="peminjamanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Catat Peminjaman Alat</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="peminjamanForm">
+                    <div class="form-group">
+                        <label class="form-label">Pilih Alat</label>
+                        <select class="form-control" id="alatDipinjam" required>
+                            <option value="">Pilih Alat</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kelas</label>
+                        <select class="form-control" id="kelasPeminjam" required>
+                            <option value="">Pilih Kelas</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nama Peminjam</label>
+                        <input type="text" class="form-control" id="namaPeminjam" placeholder="Cari nama peminjam..." required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Mulai</label>
+                            <input type="date" class="form-control" id="tanggalMulai" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Selesai</label>
+                            <input type="date" class="form-control" id="tanggalSelesai" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Keterangan</label>
+                        <textarea class="form-control" id="keteranganPeminjaman" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="batalPeminjamanBtn" type="button">Batal</button>
+                <button class="btn btn-primary" id="simpanPeminjamanBtn" type="button">Simpan</button>
+            </div>
+        </div>
+    </div>
+    <script src="pinjam.js"></script>
+</body>
+</html>
